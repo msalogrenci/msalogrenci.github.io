@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>MSAL Öğrenci - Eğitim Hayatınızı Kolaylaştırın</title>
+  <title>MSAL Öğrenci - Eğitim hayatınızı kolaylaştırın</title>
   <meta name="description" content="Ders programınızı takip edin, ödevlerinizi yönetin ve okul hayatınızı düzenleyin. MSAL Öğrenci uygulaması ile her şey elinizin altında." />
   <meta name="theme-color" content="#121112" />
   <link rel="icon" href="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/rounded-in-photoretrica%20%284%29-u6Yox6ZWzjPyIcrgivt5FqpFEG15n3.png" type="image/png" />
@@ -15,7 +15,7 @@
 
   <style>
     /* =====================================================================
-       MSAL ÖĞRENCİ — MATERIAL YOU / M3 EXPRESSIVE
+       MSAL ÖĞRENCİ — MATERIAL YOU / M3 EXPRESSIVE (ttyou.app architecture)
        ===================================================================== */
     :root {
       --font: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -310,6 +310,45 @@
       gap: 10px;
       flex-shrink: 0;
     }
+    .hdr-brand-anchor {
+      width: 170px;
+      height: 36px;
+      flex-shrink: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    @media (max-width: 759px) {
+      .hdr-brand-anchor { width: 34px; }
+    }
+
+    /* Single shared-element flying logo */
+    .flying-brand {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 65;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transform-origin: left center;
+      will-change: transform;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .flying-brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .flying-brand .wordmark {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      will-change: opacity;
+    }
     .brand img {
       width: 34px;
       height: 34px;
@@ -584,23 +623,11 @@
       gap: 24px;
     }
 
-    .hero-mark {
-      display: none;
-      align-items: center;
-      gap: 10px;
-    }
-    .hero-mark img {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-    }
-    .hero-mark span {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-    }
-    @media (max-width: 759px) {
-      .hero-mark { display: inline-flex; }
+    .hero-mark-anchor {
+      width: 210px;
+      height: 48px;
+      visibility: hidden;
+      pointer-events: none;
     }
 
     .hero-chips {
@@ -1187,10 +1214,7 @@
 
   <!-- Header -->
   <header class="hdr" id="hdr">
-    <a href="#top" class="brand">
-      <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/rounded-in-photoretrica%20%284%29-u6Yox6ZWzjPyIcrgivt5FqpFEG15n3.png" alt="MSAL Öğrenci Logo" />
-      <span class="wordmark">MSAL Öğrenci</span>
-    </a>
+    <div class="hdr-brand-anchor" id="hdrAnchor" aria-hidden="true"></div>
 
     <nav class="nav" id="deskNav" aria-label="Ana menü">
       <span class="nav-ind" id="navInd" aria-hidden="true"></span>
@@ -1219,6 +1243,12 @@
     </div>
   </header>
 
+  <!-- Single Shared-Element Flying Brand (Hero center <-> Header top-left) -->
+  <a href="#top" class="flying-brand" id="flyingBrand" aria-label="MSAL Öğrenci Ana Sayfa">
+    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/rounded-in-photoretrica%20%284%29-u6Yox6ZWzjPyIcrgivt5FqpFEG15n3.png" alt="MSAL Öğrenci Logo" />
+    <span class="wordmark" id="flyingWordmark">MSAL Öğrenci</span>
+  </a>
+
   <!-- Mobile Popover Menu (ttyou.app style) -->
   <div class="pop" id="popMenu" role="menu" style="--origin: top right;">
     <a href="#top" style="--i:0;" data-pnav="top" class="is-active">
@@ -1237,11 +1267,7 @@
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
       <span>Sürüm 5.0</span>
     </a>
-    <button type="button" id="popNotes" style="--i:4;">
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m23 12-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"/></svg>
-      <span>Güncelleme Notları</span>
-    </button>
-    <a href="#download" style="--i:5;" data-pnav="download">
+    <a href="#download" style="--i:4;" data-pnav="download">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.575q-.2 0-.375-.062-.175-.063-.325-.213l-3.6-3.6q-.3-.3-.288-.7t.288-.7q.3-.3.713-.312.412-.013.712.287L11 12.15V5q0-.425.288-.713Q11.575 4 12 4t.713.287Q13 4.575 13 5v7.15l1.875-1.875q.3-.3.713-.287.412.012.712.312.275.3.288.7t-.288.7l-3.6 3.6q-.15.15-.325.213-.175.062-.375.062zM6 20q-.825 0-1.412-.587Q4 18.825 4 18v-2q0-.425.288-.713Q4.575 15 5 15t.713.287Q6 15.575 6 16v2h12v-2q0-.425.288-.713Q18.575 15 19 15t.713.287Q20 15.575 20 16v2q0 .825-.587 1.413Q18.825 20 18 20H6z"/></svg>
       <span>İndir</span>
     </a>
@@ -1256,10 +1282,7 @@
       </div>
 
       <div class="wrap hero-inner">
-        <div class="hero-mark">
-          <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/rounded-in-photoretrica%20%284%29-u6Yox6ZWzjPyIcrgivt5FqpFEG15n3.png" alt="MSAL Öğrenci Logo" />
-          <span>MSAL Öğrenci</span>
-        </div>
+        <div class="hero-mark-anchor" id="heroAnchor" aria-hidden="true"></div>
 
         <div class="hero-chips">
           <span class="chip chip--on">Sürüm 5.0</span>
@@ -1267,14 +1290,14 @@
           <span class="chip chip--outline">iPhone</span>
         </div>
 
-        <h1>MSAL Öğrenci ile Eğitim Hayatınızı Kolaylaştırın</h1>
+        <h1>MSAL Öğrenci ile eğitim hayatınızı kolaylaştırın</h1>
         <p class="hero-sub">
           Ders programınızı takip edin, ödevlerinizi yönetin ve okul hayatınızı düzenleyin.
           MSAL Öğrenci uygulaması ile her şey elinizin altında.
         </p>
 
         <div class="hero-ctas">
-          <button type="button" class="btn btn--glass btn--lg st" id="openNotesBtn">Güncelleme Notları</button>
+          <a href="#features" class="btn btn--glass btn--lg st">Özellikler</a>
           <a href="#download" class="btn btn--primary btn--lg st">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.575q-.2 0-.375-.062-.175-.063-.325-.213l-3.6-3.6q-.3-.3-.288-.7t.288-.7q.3-.3.713-.312.412-.013.712.287L11 12.15V5q0-.425.288-.713Q11.575 4 12 4t.713.287Q13 4.575 13 5v7.15l1.875-1.875q.3-.3.713-.287.412.012.712.312.275.3.288.7t-.288.7l-3.6 3.6q-.15.15-.325.213-.175.062-.375.062zM6 20q-.825 0-1.412-.587Q4 18.825 4 18v-2q0-.425.288-.713Q4.575 15 5 15t.713.287Q6 15.575 6 16v2h12v-2q0-.425.288-.713Q18.575 15 19 15t.713.287Q20 15.575 20 16v2q0 .825-.587 1.413Q18.825 20 18 20H6z"/></svg>
             İndir
@@ -1292,7 +1315,6 @@
             MSAL Öğrenci uygulaması, öğrencilerin eğitim hayatını kolaylaştırmak için tasarlanmış birçok özellik sunar.
           </p>
           <div class="feat-chips" id="featChips"></div>
-          <a href="#screenshots" class="btn btn--tonal btn--sm st">Tüm ekranlar</a>
         </div>
 
         <div class="cblock">
@@ -1302,10 +1324,6 @@
             </div>
             <h3 class="cb-title" id="cbTitle">Ödevler</h3>
             <p class="cb-desc" id="cbDesc">Ödevlerinizi takip edin, tarihleri görüntüleyin ve zamanında tamamlayın.</p>
-            <button type="button" class="pill st" id="cbZoom">
-              Ekranı büyüt
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
-            </button>
           </div>
           <div class="cb-phone">
             <img id="cbImg" src="https://msalogrenci.vercel.app/images/screenshots/odevler.jpg" alt="MSAL Öğrenci Ödevler Ekranı" loading="eager" />
@@ -1406,22 +1424,6 @@
     </div>
   </footer>
 
-  <!-- Modal: Güncelleme Notları -->
-  <div class="modal-bg" id="notesModal" role="dialog" aria-modal="true" aria-labelledby="notesTitle">
-    <div class="modal">
-      <button type="button" class="modal-x st" data-close="notesModal" aria-label="Kapat">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-      </button>
-      <h3 id="notesTitle">Güncelleme Notları</h3>
-      <p class="modal-sub">MSAL Öğrenci uygulamasının son sürümlerindeki yenilikler ve düzeltmeler.</p>
-      <div id="notesBody"></div>
-      <div class="modal-acts">
-        <button type="button" class="btn btn--tonal btn--sm st" id="notesRetry">Tekrar Dene</button>
-        <button type="button" class="btn btn--glass btn--sm st" data-close="notesModal">Kapat</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Modal: Ana Ekrana Ekleyin -->
   <div class="modal-bg" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
     <div class="modal">
@@ -1442,31 +1444,11 @@
     </div>
   </div>
 
-  <!-- Modal: Lightbox -->
-  <div class="modal-bg" id="lbModal" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
-    <div class="modal lb-card">
-      <button type="button" class="modal-x st" data-close="lbModal" aria-label="Kapat">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-      </button>
-      <img class="lb-img" id="lbImg" src="" alt="" />
-      <div class="lb-bar">
-        <button type="button" class="car-btn st" id="lbPrev" aria-label="Önceki">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
-        </button>
-        <span id="lbTitle" style="font-size:14px; font-weight:500;"></span>
-        <button type="button" class="car-btn st" id="lbNext" aria-label="Sonraki">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
-        </button>
-      </div>
-    </div>
-  </div>
-
   <script>
     (function () {
       'use strict';
 
       const LOGIN_URL = 'https://msalweb.vercel.app/login';
-      const RELEASE_NOTES_URL = '';
 
       const FEATURES = [
         {
@@ -1542,7 +1524,79 @@
 
       /* Sticky Header & Sliding Nav Indicator */
       const hdr = document.getElementById('hdr');
-      window.addEventListener('scroll', () => hdr.classList.toggle('is-stuck', window.scrollY > 10), { passive: true });
+      const flyingBrand = document.getElementById('flyingBrand');
+      const flyingWordmark = document.getElementById('flyingWordmark');
+      const hdrAnchor = document.getElementById('hdrAnchor');
+      const heroAnchor = document.getElementById('heroAnchor');
+      const heroChips = document.querySelector('.hero-chips');
+
+      let baseHeroTop = 0;
+      function measureAnchors() {
+        const hr = heroAnchor.getBoundingClientRect();
+        baseHeroTop = hr.top + window.scrollY;
+      }
+
+      function updateFlyingLogo() {
+        const y = window.scrollY;
+        const isMobile = window.innerWidth <= 759;
+        const hr = hdrAnchor.getBoundingClientRect();
+        const fbW = flyingBrand.offsetWidth || 170;
+        const fbH = flyingBrand.offsetHeight || 34;
+
+        const startScale = isMobile ? 1.22 : 1.36;
+        const endScale = 1;
+
+        // Start centered horizontally inside viewport at heroAnchor vertical spot
+        const startX = (window.innerWidth - fbW * startScale) / 2;
+        const startY = baseHeroTop + (48 - fbH) / 2;
+
+        // End neatly aligned with top-left header anchor
+        const endX = hr.left;
+        const endY = hr.top + (hr.height - fbH) / 2;
+
+        // Complete flight quickly over a short scroll distance so logo never lags or overlaps hero items
+        const travelDist = Math.max(80, startY - endY);
+        const maxScroll = Math.max(85, Math.min(130, travelDist));
+        const rawT = Math.max(0, Math.min(1, y / maxScroll));
+
+        // Ease-out curve: moves immediately on first scroll pixel, settles smoothly into header
+        const t = 1 - Math.pow(1 - rawT, 2.2);
+
+        const hdrBottom = hdr.getBoundingClientRect().bottom;
+        const chipsTop = heroChips ? heroChips.getBoundingClientRect().top : Infinity;
+        hdr.classList.toggle('is-stuck', chipsTop <= hdrBottom + 6);
+
+        const scale = startScale + (endScale - startScale) * t;
+        const curX = startX + (endX - startX) * t;
+        // Clamp Y so the logo is always strictly at or above the scrolling hero anchor position
+        const naturalY = startY + (endY - startY) * t;
+        const curY = Math.max(endY, Math.min(naturalY, startY - y));
+
+        flyingBrand.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+
+        if (isMobile) {
+          flyingWordmark.style.opacity = String(Math.max(0, 1 - rawT * 1.9).toFixed(3));
+        } else {
+          flyingWordmark.style.opacity = '1';
+        }
+      }
+
+      let ticking = false;
+      function onScrollLogo() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(() => {
+            updateFlyingLogo();
+            ticking = false;
+          });
+        }
+      }
+
+      measureAnchors();
+      updateFlyingLogo();
+      window.addEventListener('scroll', onScrollLogo, { passive: true });
+      window.addEventListener('resize', () => { measureAnchors(); updateFlyingLogo(); });
+      window.addEventListener('load', () => { measureAnchors(); updateFlyingLogo(); });
 
       const navLinks = Array.from(document.querySelectorAll('#deskNav a'));
       const navInd = document.getElementById('navInd');
@@ -1661,28 +1715,18 @@
       });
       selectFeat(0);
 
-      document.getElementById('cbZoom').addEventListener('click', () => {
-        const src = FEATURES[activeFeat].src;
-        const idx = SCREENSHOTS.findIndex((s) => s.src === src);
-        openLb(idx >= 0 ? idx : 0);
-      });
-
       /* Screenshots Carousel */
       const tcar = document.getElementById('tcar');
-      let lbIdx = 0;
-      SCREENSHOTS.forEach((s, i) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'scard st';
-        btn.innerHTML = `
+      SCREENSHOTS.forEach((s) => {
+        const card = document.createElement('article');
+        card.className = 'scard';
+        card.innerHTML = `
           <img src="${s.src}" alt="${s.title}" loading="lazy" />
           <div class="scard-foot">
             <span class="scard-title">${s.title}</span>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v2h8.59L5 17.59 6.41 19 16 9.41V18h2V6z"/></svg>
           </div>
         `;
-        btn.addEventListener('click', () => openLb(i));
-        tcar.appendChild(btn);
+        tcar.appendChild(card);
       });
       document.getElementById('cPrev').addEventListener('click', () => tcar.scrollBy({ left: -262, behavior: 'smooth' }));
       document.getElementById('cNext').addEventListener('click', () => tcar.scrollBy({ left: 262, behavior: 'smooth' }));
@@ -1701,51 +1745,12 @@
       document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => closeM(b.dataset.close)));
       document.querySelectorAll('.modal-bg').forEach((bg) => bg.addEventListener('click', (e) => { if (e.target === bg) closeM(bg.id); }));
 
-      function renderLb() {
-        const s = SCREENSHOTS[lbIdx];
-        const img = document.getElementById('lbImg');
-        img.src = s.src;
-        img.alt = s.title;
-        document.getElementById('lbTitle').textContent = s.title;
-      }
-      function openLb(i) { lbIdx = i; renderLb(); openM('lbModal'); }
-      document.getElementById('lbPrev').addEventListener('click', () => { lbIdx = (lbIdx - 1 + SCREENSHOTS.length) % SCREENSHOTS.length; renderLb(); });
-      document.getElementById('lbNext').addEventListener('click', () => { lbIdx = (lbIdx + 1) % SCREENSHOTS.length; renderLb(); });
-
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { document.querySelectorAll('.modal-bg.open').forEach((m) => closeM(m.id)); if (popMenu.classList.contains('is-open')) setPopOpen(false); }
-        else if (document.getElementById('lbModal').classList.contains('open')) {
-          if (e.key === 'ArrowLeft') { lbIdx = (lbIdx - 1 + SCREENSHOTS.length) % SCREENSHOTS.length; renderLb(); }
-          if (e.key === 'ArrowRight') { lbIdx = (lbIdx + 1) % SCREENSHOTS.length; renderLb(); }
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-bg.open').forEach((m) => closeM(m.id));
+          if (popMenu.classList.contains('is-open')) setPopOpen(false);
         }
       });
-
-      /* Release Notes Modal */
-      const notesBody = document.getElementById('notesBody');
-      const notesRetry = document.getElementById('notesRetry');
-      async function loadNotes() {
-        notesRetry.disabled = true;
-        notesBody.innerHTML = `<div class="modal-box" style="align-items:center;"><span class="spinner" aria-hidden="true"></span><span>Yükleniyor...</span></div>`;
-        try {
-          if (!RELEASE_NOTES_URL) {
-            await new Promise((r) => setTimeout(r, 550));
-            throw new Error('no source');
-          }
-          const res = await fetch(RELEASE_NOTES_URL);
-          if (!res.ok) throw new Error('http');
-          const data = await res.json();
-          const list = Array.isArray(data) ? data : (data.notes || []);
-          if (!list.length) throw new Error('empty');
-          notesBody.innerHTML = list.map((n) => `<div class="modal-box" style="flex-direction:column; gap:4px;"><strong>${String(n.version || '')}</strong><span>${String(n.description || n.text || '')}</span></div>`).join('');
-        } catch (err) {
-          notesBody.innerHTML = `<div class="modal-box err"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg><span>Güncelleme notları yüklenirken bir hata oluştu</span></div>`;
-        } finally {
-          notesRetry.disabled = false;
-        }
-      }
-      document.getElementById('openNotesBtn').addEventListener('click', () => { openM('notesModal'); loadNotes(); });
-      document.getElementById('popNotes').addEventListener('click', () => { openM('notesModal'); loadNotes(); });
-      notesRetry.addEventListener('click', loadNotes);
 
       /* Install Modal (5s countdown) */
       const installText = document.getElementById('installText');
